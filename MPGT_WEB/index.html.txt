@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Multiproductos GT | Catálogo de Licencias</title>
+  <meta name="description" content="Catálogo de licencias digitales. Entrega inmediata, garantía full. Pedidos por WhatsApp."/>
+
+  <style>
+    :root{
+      --bg:#070b14;
+      --card:#0e1730;
+      --card2:rgba(14,23,48,.72);
+      --text:#e9efff;
+      --muted:#9fb0d0;
+      --border:rgba(255,255,255,.12);
+      --aqua:#5eead4;
+      --blue:#60a5fa;
+      --shadow:0 18px 50px rgba(0,0,0,.45);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color:var(--text);
+      background:
+        radial-gradient(900px 520px at 18% -10%, rgba(96,165,250,.25), transparent 60%),
+        radial-gradient(900px 520px at 85% 0%, rgba(94,234,212,.18), transparent 55%),
+        radial-gradient(700px 420px at 50% 120%, rgba(96,165,250,.12), transparent 60%),
+        var(--bg);
+    }
+    a{color:inherit}
+    .container{max-width:1120px;margin:0 auto;padding:24px}
+    header{
+      position:sticky;top:12px;z-index:10;
+      display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+      padding:14px 14px;
+      background:rgba(14,23,48,.72);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
+    }
+    .brand{display:flex;gap:12px;align-items:center}
+    .brand img{
+      width:46px;height:46px;border-radius:14px;object-fit:cover;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.06);
+    }
+    .brand h1{margin:0;font-size:16px;letter-spacing:.2px}
+    .brand p{margin:0;font-size:12px;color:var(--muted)}
+    .controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .input, select{
+      min-width:220px;
+      padding:10px 12px;border-radius:14px;
+      background:rgba(255,255,255,.06);
+      border:1px solid var(--border);
+      color:var(--text);
+      outline:none;
+    }
+    select{min-width:180px}
+    .btn{
+      border:none;cursor:pointer;
+      padding:10px 12px;border-radius:14px;
+      background:linear-gradient(135deg, rgba(94,234,212,.95), rgba(96,165,250,.95));
+      color:#04131b;font-weight:900;
+      text-decoration:none;
+      display:inline-flex;gap:10px;align-items:center;justify-content:center;
+      white-space:nowrap;
+      box-shadow: 0 14px 30px rgba(96,165,250,.18);
+    }
+    .btn.secondary{
+      background:rgba(255,255,255,.08);
+      border:1px solid var(--border);
+      color:var(--text);
+      font-weight:800;
+      box-shadow:none;
+    }
+    .hero{
+      margin-top:16px;
+      display:grid;grid-template-columns:1.25fr .75fr;gap:14px;
+    }
+    .panel{
+      background:var(--card2);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow: var(--shadow);
+      padding:16px;
+      backdrop-filter: blur(12px);
+    }
+    .panel h2{margin:0 0 6px 0;font-size:20px}
+    .panel p{margin:0;color:var(--muted);line-height:1.45}
+    .badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    .badge{
+      font-size:12px;
+      padding:7px 10px;border-radius:999px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.06);
+    }
+    .grid{margin-top:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .card{
+      background:var(--card2);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      display:flex;flex-direction:column;
+      min-height:430px;
+    }
+    .media{
+      height:175px;
+      background:linear-gradient(135deg, rgba(94,234,212,.12), rgba(96,165,250,.12));
+      position:relative;
+      border-bottom:1px solid var(--border);
+      overflow:hidden;
+    }
+    .media img{width:100%;height:100%;object-fit:cover;display:block}
+    .tag{
+      position:absolute;top:12px;left:12px;
+      font-size:12px;
+      padding:6px 10px;border-radius:999px;
+      background:rgba(0,0,0,.35);
+      border:1px solid rgba(255,255,255,.18);
+      backdrop-filter: blur(6px);
+    }
+    .content{padding:14px;display:flex;flex-direction:column;gap:10px;flex:1}
+    .content h3{margin:0;font-size:15px;line-height:1.25}
+    .pillrow{display:flex;gap:8px;flex-wrap:wrap}
+    .pill{
+      font-size:12px;
+      padding:6px 10px;border-radius:999px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.06);
+    }
+    ul{margin:0;padding-left:18px;color:var(--muted);font-size:13px;line-height:1.5}
+    .actions{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap}
+    footer{color:var(--muted);font-size:12px;margin:18px 0 0 0;text-align:center}
+
+    .float{
+      position:fixed;right:16px;bottom:16px;z-index:99;
+      border-radius:999px;padding:12px 14px;
+      background:linear-gradient(135deg, rgba(94,234,212,.95), rgba(96,165,250,.95));
+      color:#04131b;font-weight:900;text-decoration:none;
+      box-shadow: var(--shadow);
+    }
+
+    @media (max-width:960px){
+      .hero{grid-template-columns:1fr}
+      .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .input{min-width:160px}
+    }
+    @media (max-width:640px){
+      header{flex-direction:column;align-items:stretch}
+      .controls{justify-content:space-between}
+      .grid{grid-template-columns:1fr}
+      .input, select{width:100%}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <img src="./assets/logo.png" alt="Multiproductos GT" onerror="this.style.display='none'">
+        <div>
+          <h1>Multiproductos GT</h1>
+          <p>Licencias digitales • Entrega inmediata • Garantía full</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <input id="q" class="input" placeholder="Buscar licencia…">
+        <select id="cat"></select>
+        <a id="waTop" class="btn secondary" target="_blank" rel="noopener">💬 WhatsApp</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="panel">
+        <h2>Catálogo Tech Premium</h2>
+        <p>Selecciona una licencia y te enviamos toda la información por WhatsApp (planes, activación, requisitos, soporte). Sin precios publicados.</p>
+        <div class="badges">
+          <span class="badge">⚡ Entrega inmediata</span>
+          <span class="badge">🛡️ Garantía full</span>
+          <span class="badge">📲 Atención por WhatsApp</span>
+        </div>
+      </div>
+      <div class="panel">
+        <p><b>Proceso:</b><br>
+          1) Eliges licencia<br>
+          2) Te damos info completa por WhatsApp<br>
+          3) Entrega inmediata
+        </p>
+      </div>
+    </section>
+
+    <main>
+      <div id="grid" class="grid"></div>
+    </main>
+
+    <footer>© <span id="year"></span> Multiproductos GT</footer>
+  </div>
+
+  <a id="waFloat" class="float" target="_blank" rel="noopener">💬 Pedir por WhatsApp</a>
+
+  <script>
+    const WHATSAPP = "50244324326";
+
+    const PRODUCTS = [
+      {name:"Canva", category:"Diseño", img:"./assets/canva.png"},
+      {name:"Office 365", category:"Productividad", img:"./assets/office365.png"},
+      {name:"Windows 10 Pro", category:"Sistemas", img:"./assets/windows10pro.png"},
+      {name:"Windows 11 Pro", category:"Sistemas", img:"./assets/windows11pro.png"},
+      {name:"CapCut Pro", category:"Edición", img:"./assets/capcutpro.png"},
+      {name:"Gemini + 2TB de almacenamiento", category:"Almacenamiento", img:"./assets/gemini2tb.png"},
+      {name:"ChatGPT", category:"IA", img:"./assets/chatgpt.png"},
+      {name:"Gemini", category:"IA", img:"./assets/gemini.png"},
+      {name:"Autodesk", category:"Ingeniería", img:"./assets/autodesk.png"},
+      {name:"Adobe Suite", category:"Diseño", img:"./assets/adobesuite.png"},
+      {name:"ESET NOD32", category:"Seguridad", img:"./assets/eset.png"},
+      {name:"McAfee", category:"Seguridad", img:"./assets/mcafee.png"},
+    ];
+
+    const $ = (id)=>document.getElementById(id);
+    const q = $("q");
+    const cat = $("cat");
+    const grid = $("grid");
+
+    function waUrl(text){
+      return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
+    }
+
+    function message(name){
+      return `Hola, quiero información completa de la licencia: ${name}.
+✅ Entrega inmediata
+🛡️ Garantía full
+
+Por favor enviame:
+• planes disponibles
+• requisitos
+• proceso de activación
+• soporte/garantía
+Gracias.`;
+    }
+
+    function fillCats(){
+      const all = ["Todas", ...new Set(PRODUCTS.map(p=>p.category))];
+      cat.innerHTML = all.map(c=>`<option value="${c}">${c}</option>`).join("");
+    }
+
+    function match(p){
+      const term = q.value.trim().toLowerCase();
+      const c = cat.value;
+      const okTerm = !term || p.name.toLowerCase().includes(term) || p.category.toLowerCase().includes(term);
+      const okCat = c === "Todas" || p.category === c;
+      return okTerm && okCat;
+    }
+
+    function render(){
+      grid.innerHTML = "";
+      PRODUCTS.filter(match).forEach(p=>{
+        const card = document.createElement("article");
+        card.className = "card";
+        const href = waUrl(message(p.name));
+
+        card.innerHTML = `
+          <div class="media">
+            <span class="tag">${p.category}</span>
+            <img src="${p.img}" alt="${p.name}"
+                 onerror="this.style.display='none'; this.parentElement.innerHTML += '<div style=&quot;height:175px;display:flex;align-items:center;justify-content:center;color:#9fb0d0;font-weight:800&quot;>Imagen no encontrada</div>';">
+          </div>
+          <div class="content">
+            <h3>${p.name}</h3>
+            <div class="pillrow">
+              <span class="pill">⚡ Entrega inmediata</span>
+              <span class="pill">🛡️ Garantía full</span>
+            </div>
+            <ul>
+              <li>Te enviamos toda la info por WhatsApp</li>
+              <li>Planes, activación y requisitos</li>
+              <li>Soporte y garantía</li>
+            </ul>
+            <div class="actions">
+              <a class="btn" href="${href}" target="_blank" rel="noopener">📲 Pedir por WhatsApp</a>
+              <a class="btn secondary" href="${waUrl('Hola, vengo del catálogo Multiproductos GT. Quiero info de licencias disponibles. ✅ Entrega inmediata 🛡️ Garantía full')}" target="_blank" rel="noopener">Ver todo</a>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function init(){
+      $("year").textContent = new Date().getFullYear();
+      fillCats();
+      render();
+
+      const general = waUrl("Hola, vengo del catálogo Multiproductos GT. Quiero info de licencias disponibles. ✅ Entrega inmediata 🛡️ Garantía full");
+      $("waTop").href = general;
+      $("waFloat").href = general;
+
+      q.addEventListener("input", render);
+      cat.addEventListener("change", render);
+    }
+
+    init();
+  </script>
+</body>
+</html>
